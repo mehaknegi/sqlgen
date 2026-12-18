@@ -3,36 +3,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Intelligent SQL Query Generator</title>
 <style>
- body{font-family:system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 16px;color:#1b1f24}
- h1{font-size:1.5rem} pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto}
- input{width:100%;padding:12px;font-size:1rem;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
- button{margin-top:10px;padding:10px 18px;font-size:1rem;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
- table{border-collapse:collapse;width:100%;margin-top:10px} th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
- th{background:#f3f4f6} .err{color:#b91c1c;font-weight:600} .ok{color:#166534}
- .chips span{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;background:#eef2ff;border-radius:99px;cursor:pointer;font-size:.85rem}
+ :root{--ink:#111827;--bg:#fdfcf8;--card:#fdf3dc;--blue:#e8eefc;--peach:#f5c78a;--red:#e5545f;--green:#86efac;--white:#fff}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:#1f2937;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+ header{border-bottom:3px solid var(--ink);padding:18px 24px}
+ .logo{max-width:960px;margin:0 auto;font-size:1.7rem;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+ .logo span{color:var(--red)}
+ main{max-width:960px;margin:40px auto;padding:0 16px}
+ .card{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:12px 12px 0 var(--ink);padding:28px}
+ .lead{margin:0 0 18px;font-size:1.05rem}
+ h3{margin:26px 0 10px;font-size:1.15rem;color:var(--ink)}
+ pre{margin:0;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);
+     padding:14px 16px;font:.95rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:auto;white-space:pre-wrap}
+ .row{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+ input{flex:1;min-width:220px;padding:16px 18px;font-size:1.1rem;font-weight:600;color:var(--ink);
+       background:var(--blue);border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);outline:none}
+ input:focus{background:#dbe6ff}
+ button{padding:16px 30px;font-size:1.1rem;font-weight:700;color:var(--ink);background:var(--peach);
+        border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:.08s}
+ button:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+ button:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+ .chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+ .chips span{padding:7px 14px;background:var(--white);border:2px solid var(--ink);border-radius:99px;
+             box-shadow:3px 3px 0 var(--ink);font-size:.9rem;font-weight:600;cursor:pointer;transition:.08s}
+ .chips span:hover{background:var(--green);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+ .chips span.danger:hover{background:#fecaca}
+ table{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);
+       border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+ th,td{padding:10px 14px;text-align:left;border-bottom:2px solid var(--ink)}
+ tr:last-child td{border-bottom:0}
+ th{background:var(--peach);font-weight:700}
+ .err{display:inline-block;margin:0;padding:10px 14px;background:#fecaca;border:3px solid var(--ink);
+      border-radius:12px;box-shadow:4px 4px 0 var(--ink);color:#7f1d1d;font-weight:700}
+ .ok{margin:0;padding:12px 16px;background:#dcfce7;border:3px solid var(--ink);border-radius:12px;
+     box-shadow:4px 4px 0 var(--ink);color:#14532d;font-weight:600}
+ .tablewrap{overflow-x:auto;padding:0 8px 8px 0}
+ @media(max-width:560px){.card{padding:18px;box-shadow:8px 8px 0 var(--ink)}button{width:100%}}
 </style></head><body>
-<h1>Intelligent SQL Query Generator</h1>
-<p>Ask a question in plain English. Only safe, read-only <b>SELECT</b> queries are executed.</p>
-<pre>{{ schema }}</pre>
-<input id="q" placeholder="e.g. average salary by department" autofocus>
-<button onclick="ask()">Generate &amp; Run</button>
-<div class="chips" id="chips"></div>
-<div id="out"></div>
+<header><div class="logo">Intelligent <span>SQL</span> Query Generator</div></header>
+<main>
+ <div class="card">
+  <p class="lead">Ask a question in plain English. Only safe, read-only <b>SELECT</b> queries are executed.</p>
+  <pre>{{ schema }}</pre>
+  <div class="row">
+   <input id="q" placeholder="e.g. average salary by department" autofocus>
+   <button onclick="ask()">Generate &amp; Run</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+ </div>
+</main>
 <script>
 const examples=["How many employees are there?","Average salary by department","Top 3 highest paid employees",
 "Employees in Engineering","Employees hired after 2019","Total budget of projects","DROP TABLE employees"];
 const chips=document.getElementById("chips"), q=document.getElementById("q"), out=document.getElementById("out");
-examples.forEach(e=>{const s=document.createElement("span");s.textContent=e;s.onclick=()=>{q.value=e;ask()};chips.appendChild(s)});
+examples.forEach(e=>{const s=document.createElement("span");s.textContent=e;
+  if(e.startsWith("DROP"))s.className="danger";
+  s.onclick=()=>{q.value=e;ask()};chips.appendChild(s)});
 q.addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
 function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 async function ask(){
   const r=await fetch("/api/query",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q.value})});
   const d=await r.json(); let h="";
   if(d.sql) h+=`<h3>Generated SQL</h3><pre>${esc(d.sql)}</pre>`;
-  if(d.error) h+=`<p class="err">${esc(d.error)}</p>`;
+  if(d.error) h+=`<h3>Status</h3><p class="err">${esc(d.error)}</p>`;
   if(d.rows){
-    h+=`<h3>Result</h3><table><tr>${d.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+
-       d.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")+`</table>`;
+    h+=`<h3>Result</h3><div class="tablewrap"><table><tr>${d.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+
+       d.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")+`</table></div>`;
     h+=`<h3>Explanation</h3><p class="ok">${esc(d.explanation)}</p>`;
   }
   out.innerHTML=h;
