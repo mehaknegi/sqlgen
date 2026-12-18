@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligent SQL Query Generator</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 16px;color:#1b1f24}
+ h1{font-size:1.5rem} pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto}
+ input{width:100%;padding:12px;font-size:1rem;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+ button{margin-top:10px;padding:10px 18px;font-size:1rem;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+ table{border-collapse:collapse;width:100%;margin-top:10px} th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
+ th{background:#f3f4f6} .err{color:#b91c1c;font-weight:600} .ok{color:#166534}
+ .chips span{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;background:#eef2ff;border-radius:99px;cursor:pointer;font-size:.85rem}
+</style></head><body>
+<h1>Intelligent SQL Query Generator</h1>
+<p>Ask a question in plain English. Only safe, read-only <b>SELECT</b> queries are executed.</p>
+<pre>{{ schema }}</pre>
+<input id="q" placeholder="e.g. average salary by department" autofocus>
+<button onclick="ask()">Generate &amp; Run</button>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+<script>
+const examples=["How many employees are there?","Average salary by department","Top 3 highest paid employees",
+"Employees in Engineering","Employees hired after 2019","Total budget of projects","DROP TABLE employees"];
+const chips=document.getElementById("chips"), q=document.getElementById("q"), out=document.getElementById("out");
+examples.forEach(e=>{const s=document.createElement("span");s.textContent=e;s.onclick=()=>{q.value=e;ask()};chips.appendChild(s)});
+q.addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
+function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+async function ask(){
+  const r=await fetch("/api/query",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q.value})});
+  const d=await r.json(); let h="";
+  if(d.sql) h+=`<h3>Generated SQL</h3><pre>${esc(d.sql)}</pre>`;
+  if(d.error) h+=`<p class="err">${esc(d.error)}</p>`;
+  if(d.rows){
+    h+=`<h3>Result</h3><table><tr>${d.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`+
+       d.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")+`</table>`;
+    h+=`<h3>Explanation</h3><p class="ok">${esc(d.explanation)}</p>`;
+  }
+  out.innerHTML=h;
+}
+</script></body></html>
