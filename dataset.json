@@ -1,0 +1,598 @@
+{
+ "train": [
+  {
+   "question": "Who is based in Bangalore",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Bangalore'"
+  },
+  {
+   "question": "Employees hired after 2016",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2016 ORDER BY hire_year"
+  },
+  {
+   "question": "List the 1 employees with the highest salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Who are the 5 best paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5"
+  },
+  {
+   "question": "Count the employees",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees"
+  },
+  {
+   "question": "Top 4 highest paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 4"
+  },
+  {
+   "question": "Employees located in Chandigarh",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Chandigarh'"
+  },
+  {
+   "question": "Employees hired after 2018",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2018 ORDER BY hire_year"
+  },
+  {
+   "question": "What is the average salary",
+   "sql": "SELECT ROUND(AVG(salary),2) AS avg_salary FROM employees"
+  },
+  {
+   "question": "Who joined after 2017",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2017 ORDER BY hire_year"
+  },
+  {
+   "question": "Who is based in Mumbai",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Mumbai'"
+  },
+  {
+   "question": "Who is based in Pune",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Pune'"
+  },
+  {
+   "question": "Show projects and their department",
+   "sql": "SELECT p.title, p.budget, d.name AS department FROM projects p JOIN departments d ON p.dept_id = d.id ORDER BY p.budget DESC"
+  },
+  {
+   "question": "Number of people working in Sales",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "List employees earning above 80000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 80000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Employees hired after 2019",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2019 ORDER BY hire_year"
+  },
+  {
+   "question": "Employees with salary greater than 90000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 90000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Who joined after 2016",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2016 ORDER BY hire_year"
+  },
+  {
+   "question": "Who earns more than 70000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 70000 ORDER BY salary DESC"
+  },
+  {
+   "question": "What departments exist",
+   "sql": "SELECT id, name FROM departments"
+  },
+  {
+   "question": "List employees who started after 2022",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2022 ORDER BY hire_year"
+  },
+  {
+   "question": "Number of people working in Engineering",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Count employees of the Engineering department",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Who works in Sales",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "Who joined after 2021",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2021 ORDER BY hire_year"
+  },
+  {
+   "question": "Employees with salary greater than 70000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 70000 ORDER BY salary DESC"
+  },
+  {
+   "question": "List employees who started after 2018",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2018 ORDER BY hire_year"
+  },
+  {
+   "question": "List all Sales department employees",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "List all Finance department employees",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Top 3 highest paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3"
+  },
+  {
+   "question": "Employees in the Engineering department",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Employees located in Bangalore",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Bangalore'"
+  },
+  {
+   "question": "Employees in the Sales department",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "List employees who started after 2021",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2021 ORDER BY hire_year"
+  },
+  {
+   "question": "Top 5 highest paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5"
+  },
+  {
+   "question": "Who earns more than 50000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC"
+  },
+  {
+   "question": "List employees earning above 90000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 90000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Which employee has the maximum salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "List employees earning above 60000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 60000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Top 1 highest paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Who joined after 2019",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2019 ORDER BY hire_year"
+  },
+  {
+   "question": "List employees earning above 50000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Employees located in Mumbai",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Mumbai'"
+  },
+  {
+   "question": "Show the departments",
+   "sql": "SELECT id, name FROM departments"
+  },
+  {
+   "question": "Count employees of the Sales department",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "Employees hired after 2017",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2017 ORDER BY hire_year"
+  },
+  {
+   "question": "List all projects with their departments",
+   "sql": "SELECT p.title, p.budget, d.name AS department FROM projects p JOIN departments d ON p.dept_id = d.id ORDER BY p.budget DESC"
+  },
+  {
+   "question": "Employees hired after 2021",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2021 ORDER BY hire_year"
+  },
+  {
+   "question": "Employees hired after 2022",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2022 ORDER BY hire_year"
+  },
+  {
+   "question": "How many employees are in Finance",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Employees in the HR department",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "Number of people working in HR",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "Number of people working in Finance",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "List the 3 employees with the highest salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3"
+  },
+  {
+   "question": "Who joined after 2022",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2022 ORDER BY hire_year"
+  },
+  {
+   "question": "Show mean salary per department",
+   "sql": "SELECT d.name AS department, ROUND(AVG(e.salary),2) AS avg_salary FROM employees e JOIN departments d ON e.dept_id = d.id GROUP BY d.name"
+  },
+  {
+   "question": "Employees in the Finance department",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Top 2 highest paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2"
+  },
+  {
+   "question": "How many employees are in Sales",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "Who is based in Chandigarh",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Chandigarh'"
+  },
+  {
+   "question": "Employees with salary greater than 60000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 60000 ORDER BY salary DESC"
+  },
+  {
+   "question": "What is the total number of employees",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees"
+  },
+  {
+   "question": "Who earns more than 60000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 60000 ORDER BY salary DESC"
+  },
+  {
+   "question": "How many employees are in Engineering",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Count employees of the Finance department",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Employees with salary greater than 50000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Who are the 2 best paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2"
+  },
+  {
+   "question": "Employees with salary greater than 80000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 80000 ORDER BY salary DESC"
+  },
+  {
+   "question": "List staff living in Mumbai",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Mumbai'"
+  },
+  {
+   "question": "Which projects exist and who owns them",
+   "sql": "SELECT p.title, p.budget, d.name AS department FROM projects p JOIN departments d ON p.dept_id = d.id ORDER BY p.budget DESC"
+  },
+  {
+   "question": "List employees who started after 2016",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2016 ORDER BY hire_year"
+  },
+  {
+   "question": "List staff living in Delhi",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Delhi'"
+  },
+  {
+   "question": "List the 4 employees with the highest salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 4"
+  },
+  {
+   "question": "List employees who started after 2020",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2020 ORDER BY hire_year"
+  },
+  {
+   "question": "Count employees of the HR department",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "List staff living in Chandigarh",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Chandigarh'"
+  },
+  {
+   "question": "List the 5 employees with the highest salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5"
+  },
+  {
+   "question": "How many employees are there",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees"
+  },
+  {
+   "question": "Average employee salary overall",
+   "sql": "SELECT ROUND(AVG(salary),2) AS avg_salary FROM employees"
+  },
+  {
+   "question": "What is the total budget of all projects",
+   "sql": "SELECT SUM(budget) AS total_budget FROM projects"
+  },
+  {
+   "question": "List employees earning above 70000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 70000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Name the top earner",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Who earns more than 80000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 80000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Total project budget",
+   "sql": "SELECT SUM(budget) AS total_budget FROM projects"
+  },
+  {
+   "question": "Employees located in Pune",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Pune'"
+  },
+  {
+   "question": "Who works in Engineering",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Who joined after 2020",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2020 ORDER BY hire_year"
+  },
+  {
+   "question": "List staff living in Pune",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Pune'"
+  },
+  {
+   "question": "List employees who started after 2019",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2019 ORDER BY hire_year"
+  },
+  {
+   "question": "Employees hired after 2020",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2020 ORDER BY hire_year"
+  },
+  {
+   "question": "List all Engineering department employees",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "Who works in HR",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "Sum of project budgets",
+   "sql": "SELECT SUM(budget) AS total_budget FROM projects"
+  },
+  {
+   "question": "List all departments",
+   "sql": "SELECT id, name FROM departments"
+  },
+  {
+   "question": "What is the average salary in each department",
+   "sql": "SELECT d.name AS department, ROUND(AVG(e.salary),2) AS avg_salary FROM employees e JOIN departments d ON e.dept_id = d.id GROUP BY d.name"
+  },
+  {
+   "question": "Who earns more than 90000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 90000 ORDER BY salary DESC"
+  },
+  {
+   "question": "List employees who started after 2017",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2017 ORDER BY hire_year"
+  },
+  {
+   "question": "Who are the 1 best paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Who joined after 2018",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2018 ORDER BY hire_year"
+  },
+  {
+   "question": "Who is the highest paid employee",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Who is based in Delhi",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Delhi'"
+  },
+  {
+   "question": "Who are the 3 best paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3"
+  },
+  {
+   "question": "Mean salary of all employees",
+   "sql": "SELECT ROUND(AVG(salary),2) AS avg_salary FROM employees"
+  },
+  {
+   "question": "List the 2 employees with the highest salary",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2"
+  },
+  {
+   "question": "Who works in Finance",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "List all HR department employees",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "How many employees are in HR",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "List staff living in Bangalore",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Bangalore'"
+  },
+  {
+   "question": "Average salary by department",
+   "sql": "SELECT d.name AS department, ROUND(AVG(e.salary),2) AS avg_salary FROM employees e JOIN departments d ON e.dept_id = d.id GROUP BY d.name"
+  },
+  {
+   "question": "Who are the 4 best paid employees",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 4"
+  },
+  {
+   "question": "Employees located in Delhi",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Delhi'"
+  }
+ ],
+ "test": [
+  {
+   "question": "Show employees who live in Delhi",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Delhi'"
+  },
+  {
+   "question": "Give me the employee count",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees"
+  },
+  {
+   "question": "Show the 4 top earners",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 4"
+  },
+  {
+   "question": "Show staff hired since 2017",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2017 ORDER BY hire_year"
+  },
+  {
+   "question": "Show staff hired since 2016",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2016 ORDER BY hire_year"
+  },
+  {
+   "question": "Show staff paid over 90000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 90000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Show the 2 top earners",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2"
+  },
+  {
+   "question": "Who earns the most",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "What is the headcount of Finance",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Show the 5 top earners",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5"
+  },
+  {
+   "question": "Show staff hired since 2018",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2018 ORDER BY hire_year"
+  },
+  {
+   "question": "Show Finance staff",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Finance'"
+  },
+  {
+   "question": "Show staff hired since 2022",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2022 ORDER BY hire_year"
+  },
+  {
+   "question": "Show employees who live in Mumbai",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Mumbai'"
+  },
+  {
+   "question": "Show staff hired since 2020",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2020 ORDER BY hire_year"
+  },
+  {
+   "question": "Department-wise average salary",
+   "sql": "SELECT d.name AS department, ROUND(AVG(e.salary),2) AS avg_salary FROM employees e JOIN departments d ON e.dept_id = d.id GROUP BY d.name"
+  },
+  {
+   "question": "Show the 1 top earners",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+  },
+  {
+   "question": "Show employees who live in Chandigarh",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Chandigarh'"
+  },
+  {
+   "question": "Display every project with its department",
+   "sql": "SELECT p.title, p.budget, d.name AS department FROM projects p JOIN departments d ON p.dept_id = d.id ORDER BY p.budget DESC"
+  },
+  {
+   "question": "Show the 3 top earners",
+   "sql": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3"
+  },
+  {
+   "question": "Show Engineering staff",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "What is the headcount of Engineering",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Engineering'"
+  },
+  {
+   "question": "What is the headcount of Sales",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "Display every department name",
+   "sql": "SELECT id, name FROM departments"
+  },
+  {
+   "question": "What is the headcount of HR",
+   "sql": "SELECT COUNT(*) AS employee_count FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "Show staff paid over 80000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 80000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Show employees who live in Bangalore",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Bangalore'"
+  },
+  {
+   "question": "How much budget do all projects have",
+   "sql": "SELECT SUM(budget) AS total_budget FROM projects"
+  },
+  {
+   "question": "Show the overall average pay",
+   "sql": "SELECT ROUND(AVG(salary),2) AS avg_salary FROM employees"
+  },
+  {
+   "question": "Show staff paid over 70000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 70000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Show staff hired since 2019",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2019 ORDER BY hire_year"
+  },
+  {
+   "question": "Show staff paid over 50000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Show Sales staff",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'Sales'"
+  },
+  {
+   "question": "Show staff paid over 60000",
+   "sql": "SELECT name, salary FROM employees WHERE salary > 60000 ORDER BY salary DESC"
+  },
+  {
+   "question": "Show HR staff",
+   "sql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.name = 'HR'"
+  },
+  {
+   "question": "Show employees who live in Pune",
+   "sql": "SELECT name, city FROM employees WHERE city = 'Pune'"
+  },
+  {
+   "question": "Show staff hired since 2021",
+   "sql": "SELECT name, hire_year FROM employees WHERE hire_year > 2021 ORDER BY hire_year"
+  }
+ ]
+}

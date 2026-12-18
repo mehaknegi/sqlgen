@@ -1,0 +1,14 @@
+{
+ "base": {
+  "exact_match": 0.0,
+  "execution_accuracy": 0.0,
+  "valid_sql": 0.0
+ },
+ "lora": {
+  "exact_match": 0.8108108108108109,
+  "execution_accuracy": 0.8108108108108109,
+  "valid_sql": 0.8918918918918919
+ },
+ "n_train": 111,
+ "n_test": 37
+}
