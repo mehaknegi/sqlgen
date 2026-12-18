@@ -1,206 +1,69 @@
----
-base_model: google/flan-t5-small
-library_name: peft
-tags:
-- base_model:adapter:google/flan-t5-small
-- lora
-- transformers
----
-
-# Model Card for Model ID
-
-<!-- Provide a quick summary of what the model is/does. -->
-
-
-
-## Model Details
-
-### Model Description
-
-<!-- Provide a longer summary of what this model is. -->
-
-
-
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
-
-### Model Sources [optional]
-
-<!-- Provide the basic links for the model. -->
-
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
-
-## Uses
-
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
-
-### Direct Use
-
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
-
-[More Information Needed]
-
-### Downstream Use [optional]
-
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
-
-[More Information Needed]
-
-### Out-of-Scope Use
-
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
-
-[More Information Needed]
-
-## Bias, Risks, and Limitations
-
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
-
-[More Information Needed]
-
-### Recommendations
-
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
-
-## How to Get Started with the Model
-
-Use the code below to get started with the model.
-
-[More Information Needed]
-
-## Training Details
-
-### Training Data
-
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
-
-[More Information Needed]
-
-### Training Procedure
-
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
-
-#### Preprocessing [optional]
-
-[More Information Needed]
-
-
-#### Training Hyperparameters
-
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
-
-#### Speeds, Sizes, Times [optional]
-
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
-
-[More Information Needed]
-
-## Evaluation
-
-<!-- This section describes the evaluation protocols and provides the results. -->
-
-### Testing Data, Factors & Metrics
-
-#### Testing Data
-
-<!-- This should link to a Dataset Card if possible. -->
-
-[More Information Needed]
-
-#### Factors
-
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
-
-[More Information Needed]
-
-#### Metrics
-
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
-
-[More Information Needed]
-
-### Results
-
-[More Information Needed]
-
-#### Summary
-
-
-
-## Model Examination [optional]
-
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
-
-### Model Architecture and Objective
-
-[More Information Needed]
-
-### Compute Infrastructure
-
-[More Information Needed]
-
-#### Hardware
-
-[More Information Needed]
-
-#### Software
-
-[More Information Needed]
-
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
-
-- PEFT 0.22.0
+# P09 - Intelligent SQL Query Generator
+
+Converts natural-language questions into SQL, runs **safe read-only** queries on a sample database and explains the results.
+
+- **Live demo:** https://sqlgen-five.vercel.app
+- **Team:** Mehak Negi (CO23345)
+- **Course:** Neural Networks and Deep Learning Lab - Mini AI Product Project (P09, Category A: Fine-tuned LLM Applications)
+
+## Architecture
+
+```
+ Browser (HTML/CSS/JS)
+        |  POST /api/query  {question}
+        v
+ Flask backend (app.py)
+   1. generator.py   question -> SQL          (deployed: rule-based baseline | notebook: LoRA fine-tuned flan-t5)
+   2. validator.py   text check: single SELECT, no comments, forbidden keywords, LIMIT 100
+   3. executor.py    read-only SQLite (mode=ro) + SQLite authorizer (only SELECT/READ allowed)
+   4. explain.py     result -> plain-English explanation
+        |  JSON {sql, columns, rows, explanation | error}
+        v
+ Browser renders SQL, table, explanation or a "Blocked" message
+```
+
+## AI / ML component
+- **Model:** `google/flan-t5-small` (77M params, Apache-2.0), an instruction-tuned encoder-decoder (seq2seq) Transformer.
+- **Method:** LoRA (PEFT) - base weights frozen, small low-rank adapters trained on question -> SQL pairs. Loss: token-level cross-entropy.
+- **Why fine-tune:** a small pretrained model alone cannot produce SQL for our schema (see baseline result); a few hundred pairs adapt it cheaply.
+- **Notebook:** `P09_SQL_LoRA_FineTuning.ipynb` (run on Colab GPU) - trains, evaluates and demos the full pipeline.
+
+## Dataset
+- Synthetic, template-generated question -> SQL pairs for the sample DB (3 tables: departments, employees, projects). No private or sensitive data.
+- 13 query intents x 4 phrasings. **Phrasings 1-3 -> train (111 examples); phrasing 4 -> held-out test (37 examples).** Test questions use wording never seen in training.
+- Saved in `dataset.json` (produced by the notebook).
+
+## Evaluation (same 37 held-out questions)
+| Model | Exact match | Execution accuracy | Valid SQL |
+|---|---|---|---|
+| Base flan-t5-small (no fine-tuning) | 0.0% (0/37) | 0.0% (0/37) | 0.0% (0/37) |
+| LoRA fine-tuned | 81.1% (30/37) | 81.1% (30/37) | 89.2% (33/37) |
+
+Source: `results.json`, produced by the notebook (LoRA r=16 on q,k,v,o; 111 train / 37 held-out examples; 25 epochs).
+Execution accuracy = the generated query returns the same rows as the gold query; this is fairer than exact match because different SQL can be equivalent.
+
+## Safety (defence in depth)
+1. **Validator:** only one SELECT/WITH statement, no `;` / comments, forbidden keywords blocked, results capped at 100 rows.
+2. **Read-only connection:** SQLite opened with `mode=ro`.
+3. **Authorizer:** SQLite denies every operation except SELECT/READ.
+The model output is treated as untrusted input.
+
+## Run locally
+```
+pip install -r requirements.txt
+python app.py              # http://127.0.0.1:5000
+pip install pytest && pytest
+```
+Deploy: push to GitHub, import the repo in Vercel (framework "Other"). No API keys are used, so no secrets are stored.
+
+## Deployment note
+Vercel serverless cannot run PyTorch (size limit, no GPU), so the **deployed app uses the rule-based generator** behind the same `generate_sql()` interface. The fine-tuned LoRA adapter is trained, evaluated and demonstrated end-to-end in the notebook; it plugs into `generate_sql()` when hosted on a GPU/inference service.
+
+## Limitations
+- Fixed sample schema; template-generated data means scores are optimistic vs real user questions.
+- No complex joins, nested queries or multi-turn context; the model may hallucinate columns for unseen phrasing.
+- Rule-based deployed generator only understands the supported question patterns.
+- Database resets on serverless cold start (data is read-only demo data).
+
+## Files
+`app.py` routes | `generator.py` NL->SQL | `validator.py` text safety | `executor.py` read-only run | `explain.py` summary | `db.py` sample DB | `templates/index.html` UI | `tests/` + `test_validator.py` safety tests | `P09_SQL_LoRA_FineTuning.ipynb` fine-tuning + evaluation
