@@ -65,10 +65,5 @@ Vercel serverless cannot run PyTorch (size limit, no GPU), so the **deployed app
 - Rule-based deployed generator only understands the supported question patterns.
 - Database resets on serverless cold start (data is read-only demo data).
 
-## Contributions and disclosure
-- <Name 1>: <e.g. generator, notebook, evaluation>
-- <Name 2>: <e.g. validator/executor, UI, deployment>
-- AI coding assistant (Claude) was used to help draft code and documentation; both members reviewed, tested and can explain all code.
-
 ## Files
 `app.py` routes | `generator.py` NL->SQL | `validator.py` text safety | `executor.py` read-only run | `explain.py` summary | `db.py` sample DB | `templates/index.html` UI | `tests/` + `test_validator.py` safety tests | `P09_SQL_LoRA_FineTuning.ipynb` fine-tuning + evaluation
